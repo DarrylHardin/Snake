@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MM" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/mm_green</item>
+        <item name="colorOnPrimary">@color/mm_purple</item>
+        <item name="colorSecondary">@color/mm_bone</item>
+        <item name="colorSurface">@color/mm_purple</item>
+        <item name="android:colorBackground">@color/mm_bg</item>
+        <item name="android:windowBackground">@color/mm_bg</item>
+        <item name="android:statusBarColor">@color/mm_bg</item>
+        <item name="android:navigationBarColor">@color/mm_bg</item>
+    </style>
+
+    <style name="Theme.MM.Viewer">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+</resources>

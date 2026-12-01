@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- names kept from the first version; values are the Snakes green theme -->
+    <color name="mm_bg">#FF0D1F14</color>
+    <color name="mm_purple">#FF14301A</color>
+    <color name="mm_purple_light">#FF24502F</color>
+    <color name="mm_green">#FF7ED957</color>
+    <color name="mm_bone">#FFE9F5D0</color>
+    <color name="mm_red">#FFFF6B6B</color>
+</resources>

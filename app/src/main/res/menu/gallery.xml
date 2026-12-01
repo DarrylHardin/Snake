@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- shown while selecting -->
+    <item android:id="@+id/action_unhide_selected" android:title="Unhide" app:showAsAction="always" />
+    <item android:id="@+id/action_move" android:title="Move" app:showAsAction="always" />
+    <item android:id="@+id/action_delete_selected" android:title="Delete" app:showAsAction="never" />
+    <item android:id="@+id/action_select_all" android:title="Select all" app:showAsAction="never" />
+    <!-- normal -->
+    <item android:id="@+id/action_slideshow" android:title="Slideshow" app:showAsAction="always" />
+    <item android:id="@+id/action_new_folder" android:title="New folder" app:showAsAction="never" />
+    <item android:id="@+id/action_unhide_folder" android:title="Unhide whole folder" app:showAsAction="never" />
+    <item android:id="@+id/action_rename_folder" android:title="Rename folder" app:showAsAction="never" />
+    <item android:id="@+id/action_delete_folder" android:title="Delete folder" app:showAsAction="never" />
+    <item android:id="@+id/action_lock" android:title="Lock" app:showAsAction="always" />
+    <item android:id="@+id/action_settings" android:title="Settings" app:showAsAction="never" />
+    <item android:id="@+id/action_backup" android:title="Back up vault" app:showAsAction="never" />
+    <item android:id="@+id/action_restore" android:title="Restore from backup" app:showAsAction="never" />
+    <item android:id="@+id/action_about" android:title="How it keeps things safe" app:showAsAction="never" />
+</menu>
