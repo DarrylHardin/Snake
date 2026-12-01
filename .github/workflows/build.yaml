@@ -1,0 +1,57 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Use the same signing key every build so the app can update in place.
+      # (A different key forces an uninstall, and uninstalling erases the vault.)
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "MM_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No KEYSTORE_BASE64 secret set. Generating a one-time key; download the 'signing-key-SAVE-ME' artifact and save it as repo secrets or future builds won't update this one."
+            PASS=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -storetype PKCS12 \
+              -alias mm -keyalg RSA -keysize 4096 -validity 10000 \
+              -storepass "$PASS" -keypass "$PASS" -dname "CN=Snakes"
+            mkdir -p signing-key
+            base64 -w0 "$RUNNER_TEMP/release.jks" > signing-key/KEYSTORE_BASE64.txt
+            echo -n "$PASS" > signing-key/KEYSTORE_PASSWORD.txt
+            echo "MM_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          fi
+          echo "MM_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "MM_KEY_ALIAS=mm" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/release/app-release.apk Snakes.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Snakes-apk
+          path: Snakes.apk
+
+      - if: hashFiles('signing-key/KEYSTORE_BASE64.txt') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: signing-key-SAVE-ME
+          path: signing-key/
